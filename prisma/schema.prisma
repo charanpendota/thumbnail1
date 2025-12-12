@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Source {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  url       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  jobs          Job[]
+  ingestionLogs IngestionLog[]
+  
+  @@map("sources")
+}
+
+model Job {
+  id               String    @id @default(uuid())
+  externalId       String?
+  title            String
+  company          String
+  location         String?
+  description      String?
+  salary           String?
+  employmentType   String?
+  experienceLevel  String?
+  skills           String[]
+  benefits         String[]
+  applicationUrl   String?
+  postedAt         DateTime?
+  expiresAt        DateTime?
+  sourceId         String
+  rawPayload       Json?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  
+  source Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  
+  @@unique([sourceId, externalId])
+  @@index([sourceId])
+  @@index([externalId])
+  @@index([title])
+  @@index([company])
+  @@index([createdAt])
+  @@map("jobs")
+}
+
+model IngestionLog {
+  id          String   @id @default(uuid())
+  sourceId    String
+  status      String
+  recordCount Int      @default(0)
+  errorMsg    String?
+  startedAt   DateTime @default(now())
+  completedAt DateTime?
+  
+  source Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  
+  @@index([sourceId])
+  @@index([status])
+  @@index([startedAt])
+  @@map("ingestion_logs")
+}
