@@ -1,0 +1,99 @@
+job_keywords:
+  # Primary job posting indicators
+  primary:
+    - "hiring"
+    - "job opening"
+    - "we're hiring"
+    - "looking for"
+    - "seeking"
+    - "vacancy"
+    - "position available"
+    - "apply now"
+    - "join our team"
+    - "career opportunity"
+  
+  # Job types
+  job_types:
+    - "full-time"
+    - "full time"
+    - "part-time"
+    - "part time"
+    - "contract"
+    - "freelance"
+    - "remote"
+    - "on-site"
+    - "hybrid"
+    - "internship"
+    - "temporary"
+  
+  # Common job titles
+  titles:
+    - "developer"
+    - "engineer"
+    - "programmer"
+    - "designer"
+    - "manager"
+    - "analyst"
+    - "architect"
+    - "lead"
+    - "senior"
+    - "junior"
+    - "specialist"
+    - "consultant"
+  
+  # Technical skills
+  skills:
+    - "python"
+    - "javascript"
+    - "java"
+    - "react"
+    - "node.js"
+    - "aws"
+    - "docker"
+    - "kubernetes"
+    - "sql"
+    - "mongodb"
+    - "machine learning"
+    - "data science"
+
+# Field extraction patterns
+extraction_patterns:
+  salary:
+    - "salary:"
+    - "compensation:"
+    - "pay:"
+    - "$"
+    - "usd"
+    - "eur"
+    - "k/year"
+    - "per hour"
+  
+  location:
+    - "location:"
+    - "based in"
+    - "office in"
+    - "remote from"
+  
+  company:
+    - "company:"
+    - "organization:"
+    - "at"
+  
+  email:
+    - regex: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+  
+  url:
+    - regex: "https?://[^\\s]+"
+
+# Minimum keyword match threshold
+min_keyword_matches: 2
+
+# Confidence scoring weights
+scoring:
+  primary_keyword: 3
+  job_type: 2
+  title: 2
+  skill: 1
+  has_email: 2
+  has_url: 1
+  has_attachment: 1

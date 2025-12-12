@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  telegram-ingestion:
+    build: .
+    container_name: telegram-ingestion
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+      - ./telegram_ingestion.session:/app/telegram_ingestion.session:rw
+    networks:
+      - telegram-net
+    depends_on:
+      - postgres
+    command: python -m src.telegram_ingestion.main poll
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: telegram-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: telegram_jobs
+      POSTGRES_USER: telegram
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - telegram-net
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres-data:
+
+networks:
+  telegram-net:
+    driver: bridge
