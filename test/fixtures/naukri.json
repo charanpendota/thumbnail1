@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "title": "Software Engineer",
+      "company": "Acme Corp",
+      "location": "Hyderabad",
+      "postedAt": "2025-12-01",
+      "applyUrl": "https://www.naukri.com/job-listings-software-engineer-acme-123",
+      "url": "https://www.naukri.com/job-listings-software-engineer-acme-123"
+    },
+    {
+      "title": "Data Analyst",
+      "company": "DataWorks",
+      "location": "Remote",
+      "postedAt": "01/12/2025",
+      "applyUrl": "https://www.naukri.com/job-listings-data-analyst-dataworks-456",
+      "url": "https://www.naukri.com/job-listings-data-analyst-dataworks-456"
+    }
+  ]
+}
