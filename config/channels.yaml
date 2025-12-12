@@ -1,0 +1,40 @@
+channels:
+  # List of Telegram channels/groups to monitor
+  # Format: channel username (with or without @) or numeric ID
+  
+  # Example job channels (replace with actual channels)
+  - "@techjobs"
+  - "@remoteworking"
+  - "@freelancegigs"
+  - "@developerjobs"
+  - "@pythondevs"
+  - "@javascriptjobs"
+  - "@datascience_jobs"
+  - "@mlengineers"
+  - "@cloudengineering"
+  - "@devopsjobs"
+  
+  # Add more channels here (up to 60+)
+  # - "@channel_name"
+  # - "-1001234567890"  # For private channels (numeric ID)
+
+settings:
+  # Poll interval in seconds
+  poll_interval: 60
+  
+  # Maximum messages to fetch per poll
+  messages_per_poll: 100
+  
+  # Rate limiting
+  max_messages_per_second: 1
+  download_delay_seconds: 2
+  
+  # Retry settings
+  max_retries: 3
+  retry_delay: 5
+  
+  # Resume from last message
+  resume_enabled: true
+  
+  # Message age limit (days) - ignore messages older than this
+  message_age_limit_days: 30
