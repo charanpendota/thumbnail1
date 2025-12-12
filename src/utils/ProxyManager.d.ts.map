@@ -1,0 +1,1 @@
+{"version":3,"file":"ProxyManager.d.ts","sourceRoot":"","sources":["ProxyManager.ts"],"names":[],"mappings":"AAAA,qBAAa,YAAY;IACvB,OAAO,CAAC,OAAO,CAAgB;IAC/B,OAAO,CAAC,YAAY,CAAa;gBAErB,OAAO,GAAE,MAAM,EAAO;IAIlC,QAAQ,CAAC,KAAK,EAAE,MAAM;IAItB,YAAY,IAAI,MAAM,GAAG,IAAI;IAS7B,UAAU,IAAI,MAAM,EAAE;CAGvB"}
